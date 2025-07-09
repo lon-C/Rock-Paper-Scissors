@@ -30,20 +30,26 @@ function playRound(humanChoice, computerChoice) {
     } else {
         if (humanChoice == 'rock') {
             if (computerChoice == 'scissors') {
+                humanScore += 1;
                 return console.log('You won! Rock beats Scissors.');
             } else if (computerChoice == 'paper') {
+                computerScore += 1;
                 return console.log('You lost! Paper beats Rock.');
             }
         } else if (humanChoice == 'paper') {
             if (computerChoice == 'scissors') {
+                computerScore += 1;
                 return console.log('You lost! Scissors beats Paper.');
             } else if (computerChoice == 'rock') {
+                humanScore += 1;
                 return console.log('You won! Paper beats Rock.');
             }
         } else if (humanChoice == 'scissors') {
             if (computerChoice == 'paper') {
+                humanScore += 1;
                 return console.log('You won. Scissors beats Paper')
             } else if (computerChoice == 'rock') {
+                computerScore += 1;
                 return console.log('You lost. Rock beats Scissors ')
             }
         }
@@ -54,6 +60,8 @@ const humanSelection = getHumanChoice().toLowerCase();
 const computerSelection = getComputerChoice();
 
 playRound(humanSelection, computerSelection);
+
+console.log(`  Total Score: \nYou:${humanScore}   Computer:${computerScore}`)
 
 
 
