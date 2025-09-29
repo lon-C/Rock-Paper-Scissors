@@ -1,17 +1,26 @@
+body {
+    background-color: rgb(241, 206, 157);
+    color: rgb(116, 161, 155);
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
 button {
     background-color: rgb(172, 240, 231);
+    color: rgb(53, 73, 70);;
     border-radius: 40px;
     font-size: 4em;
     padding: 10px 32px;
     border: 0px;
     cursor: pointer;
     margin: 10px;
+    font-weight: 700;
 }
 
 h1 {
     color: rgb(116, 161, 155);
     font-size: 3em;
-    text-align: center;
 }
+
+
 
 

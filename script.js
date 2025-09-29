@@ -27,14 +27,16 @@ let getHumanChoice;
 getHumanPick.addEventListener("click", (e) => {
     getHumanChoice = e.target.innerText;
 
+    if (computerScore < 5 && humanScore < 5) {
+        playGame();
+    };
+
     if (humanScore == 5) {
         document.querySelector(".current-result").
-        textContent `You won! Computer:${computerScore} You:${humanScore}`;
+        textContent = `You won! Computer:${computerScore} You:${humanScore}`;
     } else if (computerScore == 5) {
          document.querySelector(".current-result").
          textContent = `You lost! Computer:${computerScore} You:${humanScore}`;
-    } else if (computerScore < 5 && humanScore < 5) {
-        playGame();
     };
 });
 
