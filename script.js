@@ -1,3 +1,4 @@
+
 let humanScore = 0
 let computerScore = 0
 
@@ -15,15 +16,23 @@ function getComputerChoice() {
 
 }
 // The function below takes the user input.
-function getHumanChoice() {
-    let choice = prompt('Please type one of the following:rock, paper or scissors');
+
+// function getHumanChoice() {
+//     let choice = prompt('Please type one of the following:rock, paper or scissors');
     
-    return choice;
-}
+//     return choice;
+// }
+let getHumanPick = document.querySelector(".buttons");
+let getHumanChoice;
+getHumanPick.addEventListener("click", (e) => {
+    getHumanChoice = e.target.innerText;
+    playGame();
+});
+console.log(getHumanChoice);
+
 
 // This function compares the choices and decides who won
 function playRound(humanChoice, computerChoice) {
-  
     if (humanChoice == computerChoice) {
         return console.log(`It's a Tie! ${humanChoice} VS ${computerChoice}`);
     } else {
@@ -56,16 +65,14 @@ function playRound(humanChoice, computerChoice) {
 }
 
 function playGame() {
-    for (let i = 0; i < 5; i++) {
-        const humanSelection = getHumanChoice().toLowerCase();
+    //for (let i = 0; i < 5; i++) {
+        const humanSelection = getHumanChoice.toLowerCase();
         const computerSelection = getComputerChoice();
         playRound(humanSelection, computerSelection);
 
-    }
-    console.log(`  Total Score: \nYou:${humanScore}   Computer:${computerScore}`)
+    //}
+    console.log(`  Total Score: \nYou:${humanScore}   Computer:${computerScore}`);
 }
-
-console.log(playGame());
 
 
 
