@@ -34,35 +34,41 @@ console.log(getHumanChoice);
 // This function compares the choices and decides who won
 function playRound(humanChoice, computerChoice) {
     if (humanChoice == computerChoice) {
-        return console.log(`It's a Tie! ${humanChoice} VS ${computerChoice}`);
+        document.querySelector(".current-result").textContent = "It's a Tie!";
     } else {
         if (humanChoice == 'rock') {
             if (computerChoice == 'scissors') {
                 humanScore += 1;
-                return console.log('You won! Rock beats Scissors.');
+                document.querySelector(".current-result").textContent =
+                'You won! Rock beats Scissors.'
             } else if (computerChoice == 'paper') {
                 computerScore += 1;
-                return console.log('You lost! Paper beats Rock.');
+                document.querySelector(".current-result").textContent =
+                'You lost! Paper beats Rock.'
             }
         } else if (humanChoice == 'paper') {
             if (computerChoice == 'scissors') {
                 computerScore += 1;
-                return console.log('You lost! Scissors beats Paper.');
+                document.querySelector(".current-result").textContent =
+                'You lost! Scissors beats Paper.'
             } else if (computerChoice == 'rock') {
                 humanScore += 1;
-                return console.log('You won! Paper beats Rock.');
+                document.querySelector(".current-result").textContent =
+                'You won! Paper beats Rock.'
             }
         } else if (humanChoice == 'scissors') {
             if (computerChoice == 'paper') {
                 humanScore += 1;
-                return console.log('You won. Scissors beats Paper')
+                document.querySelector(".current-result").textContent =
+                'You won! Scissors beats Paper'
             } else if (computerChoice == 'rock') {
                 computerScore += 1;
-                return console.log('You lost. Rock beats Scissors ')
+                document.querySelector(".current-result").textContent =
+                'You lost! Rock beats Scissors '
             }
         }
     }   
-}
+};
 
 function playGame() {
     //for (let i = 0; i < 5; i++) {
@@ -71,8 +77,14 @@ function playGame() {
         playRound(humanSelection, computerSelection);
 
     //}
-    console.log(`  Total Score: \nYou:${humanScore}   Computer:${computerScore}`);
-}
+    document.querySelector(".results").textContent = 'Results:';
+
+    document.querySelector(".player-score").
+    textContent = `You: ${humanScore}`;
+
+    document.querySelector(".computer-score").
+    textContent = `Computer: ${computerScore}`;
+};
 
 
 
